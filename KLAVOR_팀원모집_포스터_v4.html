@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KLAVOR 클레버 스튜디오 — 팀원 모집</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+KR:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;600;700&display=swap');
+
+:root {
+  --bg:       #F4F2FF;
+  --surface:  #FFFFFF;
+  --ink:      #16113A;
+  --sub:      #4A4470;
+  --muted:    #8C87B0;
+  --border:   #E4E1F5;
+
+  --loop:     #5B4FE8;
+  --loop-lt:  #EAE8FD;
+  --loop-md:  #C4BFFA;
+  --loop-dk:  #3D33C4;
+
+  --gold:     #B8860B;
+  --gold-lt:  #FEF6DC;
+  --gold-md:  #F5D06A;
+  --gold-dk:  #8A6200;
+
+  --teal:     #00897B;
+  --teal-lt:  #E0F5F2;
+  --teal-md:  #7DD5CD;
+  --teal-dk:  #005F56;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--bg); }
+
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.7;
+}
+
+.page {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 52px 28px 68px;
+}
+
+/* ══════════════════════
+   HERO
+══════════════════════ */
+.hero { margin-bottom: 28px; }
+
+.hero-eyebrow {
+  display: flex; align-items: center; gap: 8px;
+  margin-bottom: 24px;
+}
+.kv-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; font-weight: 700; letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--loop);
+  background: var(--loop-lt);
+  border: 1.5px solid var(--loop-md);
+  padding: 4px 13px; border-radius: 30px;
+}
+.eyebrow-sep { color: var(--muted); font-size: 12px; }
+.eyebrow-sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hero-kicker {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--teal); margin-bottom: 10px;
+}
+
+/* 타이틀 — 다크 배경 블록으로 대비 극대화 */
+.hero-title-block {
+  background: var(--ink);
+  border-radius: 18px;
+  padding: 32px 32px 28px;
+  margin-bottom: 20px;
+  position: relative; overflow: hidden;
+}
+.hero-title-block::after {
+  content: '';
+  position: absolute; bottom: -60px; right: -60px;
+  width: 200px; height: 200px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(91,79,232,.25), transparent 65%);
+  pointer-events: none;
+}
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  line-height: .95; letter-spacing: .02em;
+  margin-bottom: 16px;
+}
+.ht-l1 {
+  display: block;
+  font-size: clamp(64px, 14vw, 92px);
+  color: #FFFFFF;
+}
+.ht-l2 {
+  display: block;
+  font-size: clamp(40px, 9vw, 60px);
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(200,165,90,.8);
+  letter-spacing: .05em;
+}
+.ht-dot { color: var(--gold-md); -webkit-text-stroke: 0; }
+
+.hero-subcopy {
+  border-left: 3px solid rgba(91,79,232,.5);
+  padding-left: 14px;
+}
+.hero-sc-main {
+  font-size: 14px; font-weight: 700;
+  color: rgba(255,255,255,.9); line-height: 1.5;
+}
+.hero-sc-sub {
+  font-size: 11.5px; color: rgba(255,255,255,.4);
+  margin-top: 2px;
+}
+
+/* ══════════════════════
+   ANNOUNCE
+══════════════════════ */
+.announce {
+  background: var(--loop-lt);
+  border: 1.5px solid var(--loop-md);
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin-bottom: 28px;
+  display: flex; align-items: flex-start; gap: 13px;
+}
+.announce-icon {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--loop); flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  margin-top: 1px;
+}
+.announce-icon svg { display: block; }
+.announce-text { font-size: 13px; line-height: 1.7; color: var(--sub); }
+.announce-text strong { color: var(--ink); font-weight: 700; }
+
+/* ══════════════════════
+   IDENTITY BAR
+══════════════════════ */
+.identity-bar {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  display: flex; align-items: stretch;
+  overflow: hidden;
+  margin-bottom: 28px;
+  box-shadow: 0 2px 12px rgba(91,79,232,.07);
+}
+.id-left {
+  background: var(--ink);
+  padding: 18px 22px;
+  display: flex; align-items: center;
+  flex-shrink: 0;
+}
+.klv-word {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 34px; letter-spacing: .04em; line-height: 1;
+}
+.kl { color: #A89FF8; }
+.av { color: var(--gold-md); }
+.or { color: #6EEDE8; }
+
+.id-right {
+  padding: 14px 18px;
+  display: flex; flex-direction: column; justify-content: center; gap: 3px;
+}
+.id-name { font-size: 13px; font-weight: 700; color: var(--ink); }
+.id-desc {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--muted); line-height: 1.6; letter-spacing: .03em;
+}
+
+/* ══════════════════════
+   SECTION LABEL
+══════════════════════ */
+.sec-lbl {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid var(--border);
+}
+
+/* ══════════════════════
+   POSITIONS
+══════════════════════ */
+.sec { margin-bottom: 28px; }
+
+.pos-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+  margin-bottom: 10px;
+}
+@media(max-width: 480px) { .pos-grid { grid-template-columns: 1fr; } }
+
+.pos-card {
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 20px 18px;
+  position: relative; overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0,0,0,.06);
+}
+.pos-a { border: 1.5px solid var(--loop-md); }
+.pos-b { border: 1.5px solid var(--teal-md); }
+
+.pos-a::before {
+  content: '';
+  position: absolute; top: 0; right: 0;
+  width: 80px; height: 80px;
+  background: linear-gradient(135deg, var(--loop-lt) 0%, transparent 70%);
+  border-radius: 0 16px 0 100%;
+}
+.pos-b::before {
+  content: '';
+  position: absolute; top: 0; right: 0;
+  width: 80px; height: 80px;
+  background: linear-gradient(135deg, var(--teal-lt) 0%, transparent 70%);
+  border-radius: 0 16px 0 100%;
+}
+
+.pos-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8.5px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700;
+  padding: 3px 10px; border-radius: 20px;
+  margin-bottom: 10px; display: inline-block;
+}
+.pos-a .pos-badge { background: var(--loop-lt); color: var(--loop-dk); border: 1px solid var(--loop-md); }
+.pos-b .pos-badge { background: var(--teal-lt); color: var(--teal-dk); border: 1px solid var(--teal-md); }
+
+.pos-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 30px; letter-spacing: .04em; line-height: 1;
+  margin-bottom: 4px;
+}
+.pos-a .pos-title { color: var(--loop-dk); }
+.pos-b .pos-title { color: var(--teal-dk); }
+
+.pos-role { font-size: 11px; color: var(--muted); margin-bottom: 14px; }
+
+.pos-fit-lbl {
+  font-size: 9.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 9px;
+}
+.pos-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.pos-list li {
+  display: flex; align-items: flex-start; gap: 8px;
+  font-size: 12.5px; line-height: 1.5; color: var(--sub);
+}
+.pos-list li::before {
+  content: ''; width: 5px; height: 5px; border-radius: 50%;
+  flex-shrink: 0; margin-top: 5px;
+}
+.pos-a .pos-list li::before { background: var(--loop); }
+.pos-b .pos-list li::before { background: var(--teal); }
+
+/* OR */
+.or-wrap { display: flex; align-items: center; justify-content: center; margin: 6px 0 10px; }
+.or-pill {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px;
+  background: var(--surface); border: 1.5px solid var(--border);
+  padding: 4px 16px; border-radius: 20px;
+  color: var(--muted); letter-spacing: .1em;
+}
+
+/* ══════════════════════
+   DUO CARD
+══════════════════════ */
+.duo-card {
+  background: var(--gold-lt);
+  border: 1.5px solid var(--gold-md);
+  border-radius: 16px;
+  padding: 20px 22px;
+  position: relative; overflow: hidden;
+}
+.duo-card::after {
+  content: '';
+  position: absolute; bottom: -40px; right: -40px;
+  width: 140px; height: 140px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(184,134,11,.12), transparent 65%);
+  pointer-events: none;
+}
+.duo-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8.5px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700;
+  padding: 3px 10px; border-radius: 20px;
+  margin-bottom: 10px; display: inline-block;
+  background: rgba(184,134,11,.12); color: var(--gold-dk); border: 1px solid var(--gold-md);
+}
+.duo-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px; letter-spacing: .04em; color: var(--gold-dk);
+  margin-bottom: 8px; line-height: 1;
+}
+.duo-body { font-size: 12.5px; line-height: 1.8; color: var(--sub); }
+.duo-body strong { color: var(--gold-dk); }
+
+/* ══════════════════════
+   OFFERS
+══════════════════════ */
+.offers-grid {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 9px;
+}
+@media(max-width: 480px) { .offers-grid { grid-template-columns: 1fr; } }
+
+.offer-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 14px;
+  box-shadow: 0 1px 6px rgba(0,0,0,.04);
+}
+.offer-icon { font-size: 20px; margin-bottom: 8px; display: block; }
+.offer-title { font-size: 12.5px; font-weight: 700; color: var(--ink); margin-bottom: 5px; }
+.offer-desc { font-size: 11.5px; color: var(--muted); line-height: 1.6; }
+
+/* ══════════════════════
+   CULTURE
+══════════════════════ */
+.culture-card {
+  background: var(--teal-lt);
+  border: 1.5px solid var(--teal-md);
+  border-radius: 14px;
+  padding: 18px 22px;
+  text-align: center;
+}
+.culture-title { font-size: 13px; font-weight: 700; color: var(--teal-dk); margin-bottom: 7px; }
+.culture-body { font-size: 12.5px; line-height: 1.82; color: var(--sub); }
+.culture-body em { color: var(--teal); font-style: normal; font-weight: 600; }
+
+/* ══════════════════════
+   CTA
+══════════════════════ */
+.cta-block {
+  background: var(--ink);
+  border-radius: 18px;
+  padding: 30px 28px;
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+.cta-block::before {
+  content: '';
+  position: absolute; top: -80px; left: 50%; transform: translateX(-50%);
+  width: 340px; height: 200px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(91,79,232,.35), transparent 65%);
+  pointer-events: none;
+}
+.cta-kicker {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px; letter-spacing: .18em; text-transform: uppercase;
+  color: rgba(164,157,255,.7); margin-bottom: 10px;
+}
+.cta-main { font-size: 15px; font-weight: 700; color: #fff; line-height: 1.55; margin-bottom: 6px; }
+.cta-main em {
+  color: #BDB5FF; font-style: normal; display: block;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px; letter-spacing: .06em; margin-top: 4px;
+}
+.cta-sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: rgba(255,255,255,.25);
+  margin-top: 12px; letter-spacing: .1em;
+}
+
+/* ══════════════════════
+   FOOTER
+══════════════════════ */
+.foot {
+  margin-top: 36px; padding-top: 18px;
+  border-top: 1.5px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 8px;
+}
+.foot-brand {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px; letter-spacing: .1em; color: var(--muted);
+}
+.f-kl { color: var(--loop); font-weight: 700; }
+.f-av { color: var(--gold); font-weight: 700; }
+.f-or { color: var(--teal); font-weight: 700; }
+.foot-right {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; color: var(--border); letter-spacing: .08em;
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ══ HERO ══ -->
+  <div class="hero">
+    <div class="hero-eyebrow">
+      <div class="kv-badge">KLAVOR Studio</div>
+      <span class="eyebrow-sep">·</span>
+      <div class="eyebrow-sub">Recruiting 2026</div>
+    </div>
+
+    <div class="hero-kicker">Playlist Marketing · Ad Studio</div>
+
+    <div class="hero-title-block">
+      <h1 class="hero-title">
+        <span class="ht-l1">팀원</span>
+        <span class="ht-l2">모집합니다<span class="ht-dot">.</span></span>
+      </h1>
+      <div class="hero-subcopy">
+        <div class="hero-sc-main">상 다 차려놨습니다. 숟가락만 들고 오세요.</div>
+        <div class="hero-sc-sub">플리마케팅 광고회사 창업팀 · 2026</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ ANNOUNCE ══ -->
+  <div class="announce">
+    <div class="announce-icon">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+        <rect x="1" y="3" width="12" height="8" rx="1.5" stroke="#fff" stroke-width="1.3"/>
+        <path d="M1 5L7 8.5L13 5" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="announce-text">
+      혼자 하고 계신데 좋은 팀에 합류하고 싶다는 생각이 있다면<br>
+      <strong>지금 바로 쪽지 주세요 — 어렵게 생각하지 마세요!</strong>
+    </div>
+  </div>
+
+  <!-- ══ IDENTITY BAR ══ -->
+  <div class="identity-bar">
+    <div class="id-left">
+      <div class="klv-word">
+        <span class="kl">KL</span><span class="av">AV</span><span class="or">OR</span>
+      </div>
+    </div>
+    <div class="id-right">
+      <div class="id-name">KLAVOR 클레버 스튜디오</div>
+      <div class="id-desc">
+        Playlist Marketing · Brand Ad Studio<br>
+        글로벌 플레이리스트 × 브랜드 광고 융합 스튜디오
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ POSITIONS ══ -->
+  <div class="sec">
+    <div class="sec-lbl">2 Positions Open</div>
+    <div class="pos-grid">
+      <div class="pos-card pos-a">
+        <div class="pos-badge">Position A</div>
+        <div class="pos-title">마케팅<br>광고기획</div>
+        <div class="pos-role">커뮤니티 담당</div>
+        <div class="pos-fit-lbl">이런 분이면 딱입니다</div>
+        <ul class="pos-list">
+          <li>광고기획에 관심 있는 분</li>
+          <li>마케팅 센스가 있는 분</li>
+          <li>커뮤니티 운영에 흥미 있는 분</li>
+          <li>열정과 센스가 있는 분</li>
+        </ul>
+      </div>
+      <div class="pos-card pos-b">
+        <div class="pos-badge">Position B</div>
+        <div class="pos-title">바이브코딩<br>개발</div>
+        <div class="pos-role">앱 · 웹서비스 기획 및 제작</div>
+        <div class="pos-fit-lbl">이런 분이면 딱입니다</div>
+        <ul class="pos-list">
+          <li>바이브코딩에 자신 있는 분</li>
+          <li>앱·웹 기획 소질 있는 분</li>
+          <li>프로그램 만드는 걸 즐기는 분</li>
+          <li>열심히 할 자신 있는 분</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="or-wrap"><div class="or-pill">or</div></div>
+
+    <div class="duo-card">
+      <div class="duo-badge">Duo Welcome ✦ 2명도 환영</div>
+      <div class="duo-title">친한 사람이랑 같이 오세요!</div>
+      <div class="duo-body">
+        "우린 둘이 한 몸이야" 하는 분들, <strong>두 팔 벌려 환영합니다.</strong><br>
+        A + B 콤비면 최고지만, 같은 포지션이어도 괜찮습니다.<br>
+        <strong>서로 믿고 함께 뛸 수 있다면 그게 제일 강한 팀입니다.</strong><br>
+        한 명이 대표로 먼저 연락 주시거나 둘 다 쪽지 주셔도 됩니다.
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ OFFERS ══ -->
+  <div class="sec">
+    <div class="sec-lbl">What We Offer</div>
+    <div class="offers-grid">
+      <div class="offer-card">
+        <span class="offer-icon">🚀</span>
+        <div class="offer-title">이미 준비된 사업</div>
+        <div class="offer-desc">비즈니스 모델, 전략, 서비스 설계 완료. 상 차린 팀에 합류!</div>
+      </div>
+      <div class="offer-card">
+        <span class="offer-icon">🤝</span>
+        <div class="offer-title">함께 성장</div>
+        <div class="offer-desc">모자란 부분은 서로 배우며 채워나가는 수평적 팀 문화</div>
+      </div>
+      <div class="offer-card">
+        <span class="offer-icon">🌐</span>
+        <div class="offer-title">올라운더 팀장</div>
+        <div class="offer-desc">본인이 올라운더라 남는 포지션은 직접 커버합니다</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ CULTURE ══ -->
+  <div class="sec">
+    <div class="culture-card">
+      <div class="culture-title">이런 팀입니다</div>
+      <div class="culture-body">
+        완벽한 사람이 아니어도 됩니다. 서로 배우고 성장하는 걸 즐기는 분이면 충분합니다.<br>
+        모자란 사람들끼리 헤쳐나가는 그 과정 자체가 이 팀의 문화입니다.<br>
+        <em>KLAVOR 클레버 스튜디오 창업팀 — 지금 합류하면 초기 멤버입니다.</em>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ CTA ══ -->
+  <div class="cta-block">
+    <div class="cta-kicker">A · B · Duo 포지션 모두 해당</div>
+    <div class="cta-main">
+      혼자든, 둘이든, 망설이고 있다면
+      <em>쪽지 주세요 — 어려워 마세요!</em>
+    </div>
+    <div class="cta-sub">klavor studio · playlist marketing · ad studio · recruiting 2026</div>
+  </div>
+
+  <!-- ══ FOOTER ══ -->
+  <div class="foot">
+    <div class="foot-brand">
+      <span class="f-kl">KL</span><span class="f-av">AV</span><span class="f-or">OR</span>
+      클레버 스튜디오 · Playlist Marketing Ad Studio
+    </div>
+    <div class="foot-right">© 2026</div>
+  </div>
+
+</div>
+</body>
+</html>
